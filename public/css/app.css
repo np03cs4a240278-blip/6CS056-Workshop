@@ -23,13 +23,11 @@ body {
     text-decoration: none;
     margin-left: 20px;
 }
-
 .navbar .brand {
     font-weight: bold;
     font-size: 18px;
     margin-left: 0;
 }
-
 .navbar a.active {
     border-bottom: 2px solid #ffffff;
 }
@@ -66,7 +64,6 @@ body {
     margin-bottom: 16px;
     border-radius: 4px;
 }
-
 .alert-success {
     background: #e6f4ea;
     color: #137333;
@@ -88,13 +85,15 @@ td {
 .form-group {
     margin-bottom: 16px;
 }
-
 .form-group label {
     display: block;
     margin-bottom: 4px;
 }
 
-.form-group input,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="date"],
+.form-group input[type="number"],
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -105,7 +104,6 @@ td {
 .form-group.checkbox label {
     display: inline;
 }
-
 .error {
     color: #c5221f;
     font-size: 14px;

@@ -1,46 +1,18 @@
-<x-layouts.app title="Register">
+@extends('layouts.app')
+
+@section('title', 'Register')
+
+@section('content')
     <h1>Register</h1>
 
-    <form action="{{ route('register') }}" method="POST">
+    <form action="{{ route('register.submit') }}" method="POST">
         @csrf
+        <x-form-input name="name" label="Name" required autofocus />
+        <x-form-input name="email" label="Email" type="email" required />
+        <x-form-input name="password" label="Password" type="password" required />
+        <x-form-input name="password_confirmation" label="Confirm Password" type="password" required />
 
-        <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}" required autofocus>
-
-            @error('name')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-
-            @error('email')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-
-            @error('password')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div>
-            <label for="password_confirmation">Confirm Password</label>
-            <input type="password" id="password_confirmation" name="password_confirmation" required>
-        </div>
-
-        <button type="submit" class="btn">Register</button>
+        <button type="submit">Register</button>
+        <a href="{{ route('login') }}">Already have an account? Login</a>
     </form>
-
-    <p>
-        Already have an account?
-        <a href="{{ route('login') }}">Login</a>
-    </p>
-</x-layouts.app>
+@endsection

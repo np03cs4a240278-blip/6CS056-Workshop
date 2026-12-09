@@ -1,4 +1,10 @@
-<x-layouts.app title="Courses">
+
+@extends('layouts.app')
+
+@section('title', 'Courses')
+
+@section('content')
+
     <h1>Courses</h1>
 
     <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
@@ -13,6 +19,7 @@
     </div>
 
     <table>
+
         <thead>
             <tr>
                 <th>ID</th>
@@ -24,8 +31,11 @@
                 <th>Actions</th>
             </tr>
         </thead>
+
         <tbody id="course-results">
-            @forelse ($courses as $course)
+
+            @forelse($courses as $course)
+
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
@@ -33,18 +43,26 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+
                     <td>
                         <a href="{{ route('courses.show', $course) }}">View</a>
+
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
+
                         <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
+
             @empty
+
                 <tr>
                     <td colspan="7">No courses found.</td>
                 </tr>
+
             @endforelse
+
         </tbody>
+
     </table>
 
     <script>
@@ -91,7 +109,8 @@
                     return;
                 }
 
-                courseResults.innerHTML = '<tr><td colspan="7">Unable to load courses. Please try again.</td></tr>';
+                courseResults.innerHTML =
+                    '<tr><td colspan="7">Unable to load courses. Please try again.</td></tr>';
             }
         }
 
@@ -126,4 +145,5 @@
             `;
         }
     </script>
-</x-layouts.app>
+
+@endsection

@@ -3,11 +3,11 @@
 
     <div>
         @guest
-            <a href="{{ route('register') }}" class="{{ request()->routeIs('register') ? 'active' : '' }}">
+            <a href="{{ url('/register') }}" class="{{ request()->is('register') ? 'active' : '' }}">
                 Register
             </a>
 
-            <a href="{{ route('login') }}" class="{{ request()->routeIs('login') ? 'active' : '' }}">
+            <a href="{{ url('/login') }}" class="{{ request()->is('login') ? 'active' : '' }}">
                 Login
             </a>
         @endguest
@@ -21,7 +21,7 @@
                 Courses
             </a>
 
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <form method="POST" action="{{ url('/logout') }}" style="display: inline;">
                 @csrf
                 <button type="submit">Log Out</button>
             </form>

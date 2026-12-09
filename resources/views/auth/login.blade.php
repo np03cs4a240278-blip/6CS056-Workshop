@@ -1,32 +1,28 @@
-<x-layouts.app title="Login">
-    <h1>Login</h1>
+@extends('layouts.app')
 
-    <form action="{{ route('login') }}" method="POST">
+@section('content')
+    <h2>Login</h2>
+
+    @if ($errors->any())
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ url('/login') }}">
         @csrf
-
         <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus>
-
-            @error('email')
-                <p>{{ $message }}</p>
-            @enderror
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
         </div>
-
         <div>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-
-            @error('password')
-                <p>{{ $message }}</p>
-            @enderror
+            <label>Password:</label>
+            <input type="password" name="password" required>
         </div>
-
-        <button type="submit" class="btn">Login</button>
+        <button type="submit">Login</button>
     </form>
-
-    <p>
-        Do not have an account?
-        <a href="{{ route('register') }}">Register</a>
-    </p>
-</x-layouts.app>
+@endsection
